@@ -1,11 +1,11 @@
 # Formation React Native
 
-Ce dépôt regroupe les TP réalisés pendant la formation, ainsi qu'un projet CRM à refactorer.
+Ce dépôt regroupe les TP réalisés pendant la formation, ainsi que le projet CRM.
 
 ## Contenu
 
-- **TP** — un dossier par exercice (React, puis React Native avec Expo).
-- **CRM** — application fournie en un seul fichier, à découper en composants, écrans, contextes et thème.
+- **TP** — un dossier par exercice.
+- **CRM** — application refactorée.
 
 ## Lancer un projet
 
