@@ -1,5 +1,7 @@
 # Formation React Native
 
+Réalisé par Quentin YAHIA
+
 Ce dépôt regroupe les TP réalisés pendant la formation, ainsi que le projet CRM.
 
 ## Contenu
