@@ -1,10 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
-import React from "react";
 import { useAuth } from "../context/AuthContext";
 
-// ==========================================
-// 3. ÉCRAN PROFIL & DÉCONNEXION
-// ==========================================
 function ProfileScreen() {
   const { user, logout } = useAuth();
 

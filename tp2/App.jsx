@@ -11,6 +11,7 @@ import Registration from './src/views/Registration';
 const Stack = createNativeStackNavigator();
 
 export default function App() {
+  
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName='Accueil'>

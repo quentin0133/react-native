@@ -1,5 +1,10 @@
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import ClientsListScreen from "../screens/ClientsListScreen";
+import ClientDetailScreen from "../screens/ClientDetailScreen";
+import AddClientScreen from "../screens/AddClientScreen";
 import { stackScreenOptions } from "./option";
+
+const Stack = createNativeStackNavigator();
 
 function ClientsStackNavigator() {
   return (

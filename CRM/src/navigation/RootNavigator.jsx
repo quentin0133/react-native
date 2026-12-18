@@ -9,18 +9,16 @@ const RootNavigator = () => {
   const { user } = useAuth();
 
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       {user ? (
         <Stack.Screen
           name="Main"
           component={MainTabNavigator}
-          options={{ headerShown: false }}
         />
       ) : (
         <Stack.Screen
           name="Auth"
           component={AuthScreen}
-          options={{ headerShown: false }}
         />
       )}
     </Stack.Navigator>

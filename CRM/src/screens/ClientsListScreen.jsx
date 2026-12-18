@@ -1,32 +1,32 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import useClient from "../hook/useClient";
 
-// ==========================================
-// 2. ÉCRANS MÉTIER (GESTION DE CLIENTS)
-// ==========================================
-function ClientsListScreen({ navigation, clients }) {
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('Tous');
+function ClientsListScreen({ navigation }) {
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("Tous");
+
+  const clients = useClient();
 
   const query = search.trim().toLowerCase();
   const filteredClients = clients.filter((c) => {
     const matchesSearch =
       c.name.toLowerCase().includes(query) ||
       c.company.toLowerCase().includes(query);
-    const matchesFilter = filter === 'Tous' || c.status === filter;
+    const matchesFilter = filter === "Tous" || c.status === filter;
     return matchesSearch && matchesFilter;
   });
 
   return (
     <View style={screenContainer}>
       <View style={styles.kpiRow}>
-        <View style={[styles.kpiCard, { backgroundColor: '#2563EB' }]}>
+        <View style={[styles.kpiCard, { backgroundColor: "#2563EB" }]}>
           <Text style={styles.kpiValue}>{clients.length}</Text>
           <Text style={styles.kpiLabel}>Total Clients</Text>
         </View>
-        <View style={[styles.kpiCard, { backgroundColor: '#0F172A' }]}>
+        <View style={[styles.kpiCard, { backgroundColor: "#0F172A" }]}>
           <Text style={styles.kpiValue}>
-            {clients.filter((c) => c.status === 'Actif').length}
+            {clients.filter((c) => c.status === "Actif").length}
           </Text>
           <Text style={styles.kpiLabel}>Clients Actifs</Text>
         </View>
@@ -43,13 +43,21 @@ function ClientsListScreen({ navigation, clients }) {
       </View>
 
       <View style={styles.filterRow}>
-        {['Tous', 'Actif', 'Prospect'].map((tab) => (
+        {["Tous", "Actif", "Prospect"].map((tab) => (
           <TouchableOpacity
             key={tab}
-            style={[styles.filterChip, filter === tab && styles.filterChipActive]}
+            style={[
+              styles.filterChip,
+              filter === tab && styles.filterChipActive,
+            ]}
             onPress={() => setFilter(tab)}
           >
-            <Text style={[styles.filterText, filter === tab && styles.filterTextActive]}>
+            <Text
+              style={[
+                styles.filterText,
+                filter === tab && styles.filterTextActive,
+              ]}
+            >
               {tab}
             </Text>
           </TouchableOpacity>
@@ -60,11 +68,15 @@ function ClientsListScreen({ navigation, clients }) {
         data={filteredClients}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: 80 }}
-        ListEmptyComponent={<Text style={styles.detailNotes}>Aucun client trouvé.</Text>}
+        ListEmptyComponent={
+          <Text style={styles.detailNotes}>Aucun client trouvé.</Text>
+        }
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.clientCard}
-            onPress={() => navigation.navigate('ClientDetail', { client: item })}
+            onPress={() =>
+              navigation.navigate("ClientDetail", { client: item })
+            }
           >
             <View style={styles.clientAvatar}>
               <Text style={styles.clientAvatarText}>{item.name.charAt(0)}</Text>
@@ -77,13 +89,16 @@ function ClientsListScreen({ navigation, clients }) {
             <View
               style={[
                 styles.statusBadge,
-                { backgroundColor: item.status === 'Actif' ? '#DCFCE7' : '#FEF3C7' },
+                {
+                  backgroundColor:
+                    item.status === "Actif" ? "#DCFCE7" : "#FEF3C7",
+                },
               ]}
             >
               <Text
                 style={[
                   styles.statusText,
-                  { color: item.status === 'Actif' ? '#166534' : '#92400E' },
+                  { color: item.status === "Actif" ? "#166534" : "#92400E" },
                 ]}
               >
                 {item.status}
@@ -93,13 +108,16 @@ function ClientsListScreen({ navigation, clients }) {
         )}
       />
 
-      <TouchableOpacity style={styles.fab} onPress={() => navigation.navigate('AddClient')}>
+      <TouchableOpacity
+        style={styles.fab}
+        onPress={() => navigation.navigate("AddClient")}
+      >
         <Ionicons name="add" size={28} color="#FFFFFF" />
       </TouchableOpacity>
     </View>
   );
 }
 
-export default ClientsListScreen
+export default ClientsListScreen;
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({});

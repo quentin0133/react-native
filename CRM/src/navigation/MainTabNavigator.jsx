@@ -1,3 +1,4 @@
+import ProfileScreen from '../screens/ProfileScreen';
 import ClientsStackNavigator from './ClientsStackNavigator';
 import { tabScreenOptions } from './option';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';

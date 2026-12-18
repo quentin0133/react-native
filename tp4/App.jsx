@@ -108,8 +108,7 @@ export default function App() {
   }, [cameraFacing]);
 
   useEffect(() => {
-    if (economy)
-      setFlashMode("off");
+    if (economy) setFlashMode("off");
   }, [lowPowerMode, batteryLevel]);
 
   if (!cameraPermission) {
@@ -159,10 +158,14 @@ export default function App() {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => setFlashMode(flashMode == 'off' ? 'on' : 'off')}
+          onPress={() => setFlashMode(flashMode == "off" ? "on" : "off")}
           disabled={economy}
         >
-          <Entypo name="flashlight" size={48} color={economy ? '#727272' : "white"} />
+          <Entypo
+            name="flashlight"
+            size={48}
+            color={economy ? "#727272" : "white"}
+          />
         </TouchableOpacity>
       </View>
     </View>
@@ -197,7 +200,7 @@ const styles = StyleSheet.create({
   buttonDisabled: {
     flex: 1,
     alignItems: "center",
-    color: '#727272'
+    color: "#727272",
   },
   text: {
     fontSize: 24,
